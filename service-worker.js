@@ -1,7 +1,7 @@
-const build = 'lagoon-0.46.1-e5d1f0ad55d5';
+const build = 'lagoon-0.46.2-9085a44ce126';
 const prefix = 'lagoon-offline:' + self.registration.scope + ':';
 const cacheName = prefix + build;
-const files = ["lagoon-0.46.1-e5d1f0ad55d5.apple-touch-icon.png", "lagoon-0.46.1-e5d1f0ad55d5.audio.position.worklet.js", "lagoon-0.46.1-e5d1f0ad55d5.audio.worklet.js", "lagoon-0.46.1-e5d1f0ad55d5.cloud-saves.js", "lagoon-0.46.1-e5d1f0ad55d5.html", "lagoon-0.46.1-e5d1f0ad55d5.icon.png", "lagoon-0.46.1-e5d1f0ad55d5.js", "lagoon-0.46.1-e5d1f0ad55d5.offline.js", "lagoon-0.46.1-e5d1f0ad55d5.pck", "lagoon-0.46.1-e5d1f0ad55d5.png", "lagoon-0.46.1-e5d1f0ad55d5.pwa-192.png", "lagoon-0.46.1-e5d1f0ad55d5.pwa-512.png", "lagoon-0.46.1-e5d1f0ad55d5.touch.js", "lagoon-0.46.1-e5d1f0ad55d5.wasm", "lagoon-0.46.1-e5d1f0ad55d5.webmanifest"];
+const files = ["lagoon-0.46.2-9085a44ce126.apple-touch-icon.png", "lagoon-0.46.2-9085a44ce126.audio.position.worklet.js", "lagoon-0.46.2-9085a44ce126.audio.worklet.js", "lagoon-0.46.2-9085a44ce126.cloud-saves.js", "lagoon-0.46.2-9085a44ce126.html", "lagoon-0.46.2-9085a44ce126.icon.png", "lagoon-0.46.2-9085a44ce126.icons.svg", "lagoon-0.46.2-9085a44ce126.js", "lagoon-0.46.2-9085a44ce126.offline.js", "lagoon-0.46.2-9085a44ce126.pck", "lagoon-0.46.2-9085a44ce126.png", "lagoon-0.46.2-9085a44ce126.pwa-192.png", "lagoon-0.46.2-9085a44ce126.pwa-512.png", "lagoon-0.46.2-9085a44ce126.touch.js", "lagoon-0.46.2-9085a44ce126.wasm", "lagoon-0.46.2-9085a44ce126.webmanifest"];
 const entry = new URL(build + '.html', self.registration.scope).href;
 const scope = new URL(self.registration.scope);
 

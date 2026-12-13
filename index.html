@@ -4,10 +4,10 @@
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, viewport-fit=cover">
 		<title>Lagoon Life · 海湾生活</title>
-        <link rel="manifest" href="lagoon-0.46.1-e5d1f0ad55d5.webmanifest">
+        <link rel="manifest" href="lagoon-0.46.2-9085a44ce126.webmanifest">
         <meta name="theme-color" content="#193e33">
-        <link rel="apple-touch-icon" href="lagoon-0.46.1-e5d1f0ad55d5.pwa-192.png">
-        <meta name="game-version" content="0.46.1">
+        <link rel="apple-touch-icon" href="lagoon-0.46.2-9085a44ce126.pwa-192.png">
+        <meta name="game-version" content="0.46.2">
 		<style>
 :root { color-scheme: dark; font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; }
 html, body, #canvas { margin:0; padding:0; border:0; }
@@ -16,24 +16,41 @@ body { color:#f8f4e6; background:#193e33; overflow:hidden; }
 #canvas:focus { outline:none; }
 
 #touch-controls { position:fixed; inset:0; z-index:3; pointer-events:none; --left:max(12px,env(safe-area-inset-left)); --right:max(12px,env(safe-area-inset-right)); --top:max(8px,env(safe-area-inset-top)); --bottom:max(12px,env(safe-area-inset-bottom)); font:14px system-ui,sans-serif; }
-#touch-controls button { min-width:44px; min-height:44px; padding:0 10px; color:#fff9e8; background:#234c3eea; border:1px solid #adcbab; border-radius:12px; font:inherit; font-weight:600; touch-action:none; pointer-events:auto; }
+#touch-controls button { min-width:44px; min-height:44px; padding:0 10px; color:#fff9e8; background:#234c3eea; border:1px solid #adcbab; border-radius:12px; font:inherit; font-weight:600; touch-action:none; pointer-events:auto; box-shadow:0 2px 0 #0b382e44,0 4px 12px #0c362829; }
 #touch-controls button:active, #touch-controls button.held { background:#e6d6a2; color:#153b2c; }
 #touch-controls button:focus-visible { outline:2px solid #f3d583; }
-.touch-nav { position:absolute; top:var(--top); left:var(--left); right:var(--right); display:flex; justify-content:flex-end; flex-wrap:wrap; gap:6px; }
-#touch-time { margin-right:auto; align-self:center; background:#193e33ee; border-radius:8px; padding:8px; color:#fff9e8; }
-#touch-goal { position:absolute; top:calc(var(--top) + 54px); left:var(--left); display:grid; gap:3px; width:max-content; max-width:min(310px,calc(100% - 24px)); box-sizing:border-box; padding:9px 12px; border-radius:12px; background:#fff4d9f5; color:#214737; box-shadow:0 4px 16px #173a2d32; }
+/* One 8 by 3 atlas shared with the Godot HUD. */
+.touch-nav { position:absolute; top:var(--top); left:var(--left); right:var(--right); display:flex; justify-content:flex-end; gap:6px; }
+.touch-nav button::before, #touch-time i, #touch-goal-heading::before {
+  --edge:22px; display:inline-block; content:""; width:var(--edge); height:var(--edge);
+  background:url("lagoon-0.46.2-9085a44ce126.icons.svg") no-repeat;
+  background-size:800% 300%; background-position:calc(var(--tile,0) * 100% / 7) 0;
+}
+#touch-controls .touch-nav button { display:flex; gap:5px; align-items:center; justify-content:center; padding-inline:9px; color:#19483f; background:#fffdf4; border:1px solid #d3dfd0; border-radius:14px; }
+#touch-controls .touch-nav button:active, #touch-controls .touch-nav button[aria-expanded=true] { background:#ffdf8b; }
+.touch-nav [data-touch=journal] { --tile:1; }
+.touch-nav [data-touch=pause] { --tile:2; }
+.touch-nav [data-touch=more] { --tile:3; }
+#touch-time { margin-right:auto; align-self:center; display:flex; gap:6px; align-items:center; padding:9px 12px; color:#fff9e8; background:#16493f; border-radius:14px; box-shadow:0 3px 12px #0c36283d; font-variant-numeric:tabular-nums; white-space:nowrap; }
+#touch-time .coin { --tile:7; --edge:19px; border-left:1px solid #73a394; padding-left:7px; margin-left:3px; background-origin:content-box; background-clip:content-box; }
+#touch-wallet { font-weight:700; color:#ffdc86; }
+#touch-goal { position:absolute; top:calc(var(--top) + 56px); left:var(--left); display:grid; gap:4px; width:max-content; max-width:min(310px,calc(100% - 24px)); box-sizing:border-box; padding:10px 14px; border-radius:15px; background:#fff9e8fa; color:#19483f; box-shadow:0 4px 16px #173a2d40; }
 #touch-goal[hidden] { display:none; }
-#touch-goal-heading { color:#725223; font-size:12px; }
+#touch-goal-heading { display:flex; gap:5px; align-items:center; color:#935729; font-size:12px; font-weight:600; }
+#touch-goal-heading::before { --edge:17px; background-position:0 50%; }
 #touch-goal-title { font-size:17px; line-height:1.3; }
-#touch-goal-detail { font-size:13px; line-height:1.4; white-space:pre-line; }
+#touch-goal-detail { font-size:13px; line-height:1.4; white-space:pre-line; color:#456457; }
 #touch-extra { z-index:1; position:absolute; top:calc(var(--top) + 52px); right:var(--right); display:grid; grid-template-columns:repeat(2, minmax(96px,1fr)); gap:6px; padding:8px; max-height:calc(100% - 120px); overflow:auto; background:#173a2df5; border-radius:14px; pointer-events:auto; touch-action:pan-y; }
 #touch-extra[hidden], #touch-controls[hidden] { display:none; }
 #touch-extra button { touch-action:pan-y; }
-#touch-pad { position:absolute; left:var(--left); bottom:var(--bottom); width:116px; height:116px; display:grid; place-items:center; border-radius:50%; border:1px solid #b4d2b5; background:#204c3fca; pointer-events:auto; touch-action:none; user-select:none; }
-#touch-stick { display:block; width:48px; height:48px; border-radius:50%; background:#f4e9c1; border:2px solid #92b096; box-shadow:0 2px 9px #193e3360; pointer-events:none; }
+#touch-pad { position:absolute; left:var(--left); bottom:var(--bottom); width:116px; height:116px; display:grid; place-items:center; border-radius:50%; border:1px solid #b4d2b5; background:radial-gradient(circle,#163d34aa 0 51%,#ffffff4d 52% 53%,#16493fc9 54%); box-shadow:0 4px 14px #0b362b47; pointer-events:auto; touch-action:none; user-select:none; }
+#touch-pad::before, #touch-pad::after { content:""; position:absolute; width:4px; height:89%; border-block:5px solid #d7ead6; border-radius:3px; box-sizing:border-box; }
+#touch-pad::after { transform:rotate(90deg); }
+#touch-stick { position:relative; display:block; width:48px; height:48px; border-radius:50%; background:radial-gradient(circle at 44% 34%,#fffae8,#eed9a4); border:2px solid #fff7d3; box-shadow:0 4px 10px #0a2925a6,inset 0 -3px 0 #d6b976; pointer-events:none; }
 .touch-actions { position:absolute; right:var(--right); bottom:var(--bottom); display:grid; grid-template-columns:repeat(2,auto); justify-items:stretch; gap:6px; }
 #touch-interact { grid-column:span 2; min-height:48px; max-width:224px; }
-#touch-interact.ready { background:#f5df9e; color:#1a3a2f; border-color:#fff1c5; }
+#touch-controls #touch-interact.ready { background:#ffdf8b; color:#563914; border:2px solid #edb950; font-size:16px; box-shadow:0 3px 0 #a37232,0 5px 12px #0c362840; }
+#touch-controls #touch-interact.ready:active { background:#efbe62; transform:translateY(2px); }
 #touch-hint { position:absolute; bottom:calc(var(--bottom) + 125px); left:var(--left); max-width:min(550px,calc(100% - 24px)); padding:5px 10px; border-radius:8px; background:#193e33dc; color:#fff9e8; overflow-wrap:anywhere; }
 #touch-hint:empty { display:none; }
 body.touch-game #browser-tools { display:none; }
@@ -42,9 +59,28 @@ body.touch-game #browser-tools { display:none; }
   #touch-hint { bottom:calc(var(--bottom) + 153px); }
   #touch-controls button { min-height:48px; padding-inline:14px; }
 }
-@media (max-width:480px) {
-  #touch-time { position:absolute; top:50px; left:0; }
-  #touch-extra, #touch-goal { top:calc(var(--top) + 90px); }
+@media (max-width:660px) {
+  #touch-controls .touch-nav button { padding-inline:4px; flex:1; }
+  #touch-time { position:absolute; top:51px; left:0; font-size:13px; padding:6px 10px; }
+  #touch-goal { top:calc(var(--top) + 92px); }
+}
+@media (max-width:360px) {
+  #touch-controls .touch-nav button { font-size:13px; gap:3px; }
+  .touch-nav button::before { --edge:18px; }
+  #touch-pad { width:94px; height:94px; }
+  #touch-controls .touch-actions button { padding-inline:6px; }
+  .touch-actions { max-width:calc(100% - 136px); }
+}
+@media (max-height:480px) and (orientation:landscape) {
+  #touch-goal { gap:2px; padding:7px 11px; max-width:40vw; }
+  #touch-goal-detail { font-size:12px; }
+  #touch-pad { width:100px; height:100px; }
+  #touch-hint { bottom:calc(var(--bottom) + 110px); }
+}
+@media (max-width:660px) and (orientation:landscape) {
+  #touch-controls .touch-nav button { flex:none; width:44px; font-size:0; gap:0; }
+  #touch-time { position:static; }
+  #touch-goal { top:calc(var(--top) + 52px); }
 }
 
 #browser-tools { position:fixed; right:16px; bottom:12px; z-index:3; display:flex; align-items:center; gap:12px; }
@@ -93,8 +129,8 @@ dialog.lagoon-cloud { max-height:calc(100dvh - 32px); overflow:auto; }
 .lagoon-cloud > button { margin-top:16px; }
 @media (prefers-reduced-motion:reduce) { #status-progress { animation:none; } }
 </style>
-		<link id="-gd-engine-icon" rel="icon" type="image/png" href="lagoon-0.46.1-e5d1f0ad55d5.icon.png" />
-<link rel="apple-touch-icon" href="lagoon-0.46.1-e5d1f0ad55d5.apple-touch-icon.png"/>
+		<link id="-gd-engine-icon" rel="icon" type="image/png" href="lagoon-0.46.2-9085a44ce126.icon.png" />
+<link rel="apple-touch-icon" href="lagoon-0.46.2-9085a44ce126.apple-touch-icon.png"/>
 
 <script>
 window.LagoonFiles = {
@@ -182,7 +218,10 @@ window.LagoonFiles = {
         </div>
         <section id="touch-controls" aria-label="游戏触控" hidden>
           <nav class="touch-nav" aria-label="生活手账快捷入口">
-            <output id="touch-time"></output>
+            <output id="touch-time">
+              <i id="touch-weather" aria-hidden="true"></i><span id="touch-clock"></span>
+              <i class="coin" aria-hidden="true"></i><span id="touch-wallet" aria-label="余额"></span>
+            </output>
             <button type="button" data-touch="map">地图</button>
             <button type="button" data-touch="journal">任务</button>
             <button type="button" data-touch="pause">暂停</button>
@@ -221,8 +260,8 @@ window.LagoonFiles = {
           </div>
           <output id="touch-hint"></output>
         </section>
-        <script src="lagoon-0.46.1-e5d1f0ad55d5.touch.js"></script>
-        <script src="lagoon-0.46.1-e5d1f0ad55d5.cloud-saves.js"></script>
+        <script src="lagoon-0.46.2-9085a44ce126.touch.js"></script>
+        <script src="lagoon-0.46.2-9085a44ce126.cloud-saves.js"></script>
         <output id="performance-readout" aria-label="游戏性能读数" hidden>继续游戏后开始采样。</output>
         <script>
         (()=>{
@@ -288,12 +327,12 @@ window.LagoonFiles = {
             </div>
         </section>
 
-		<script src="lagoon-0.46.1-e5d1f0ad55d5.offline.js"></script>
-		<script src="lagoon-0.46.1-e5d1f0ad55d5.js"></script>
+		<script src="lagoon-0.46.2-9085a44ce126.offline.js"></script>
+		<script src="lagoon-0.46.2-9085a44ce126.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"lagoon-0.46.1-e5d1f0ad55d5","experimentalVK":false,"fileSizes":{"lagoon-0.46.1-e5d1f0ad55d5.pck":8399492,"lagoon-0.46.1-e5d1f0ad55d5.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"lagoon-0.46.2-9085a44ce126","experimentalVK":false,"fileSizes":{"lagoon-0.46.2-9085a44ce126.pck":8466408,"lagoon-0.46.2-9085a44ce126.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
-const BUILD_VERSION = '0.46.1';
+const BUILD_VERSION = '0.46.2';
 const engine = new Engine(GODOT_CONFIG);
 // Normal engine exit completes its filesystem flush before asking for new HTML.
 GODOT_CONFIG.onExit = code => {
