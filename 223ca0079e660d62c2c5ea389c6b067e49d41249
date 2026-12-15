@@ -1,0 +1,133 @@
+lagoon-0.47.0-c6223ef7cea3.audio.position.worklet.js
+  723e6178afcfe981 1-66
+lagoon-0.47.0-c6223ef7cea3.audio.worklet.js
+  723e6178afcfe981 1-213
+README.md
+  723e6178afcfe981 5
+lagoon-0.47.0-c6223ef7cea3.cloud-saves.js
+  723e6178afcfe981 1-233
+lagoon-0.47.0-c6223ef7cea3.icons.svg
+  723e6178afcfe981 1-80
+lagoon-0.47.0-c6223ef7cea3.webmanifest
+  723e6178afcfe981 1
+lagoon-0.47.0-c6223ef7cea3.touch.js
+  723e6178afcfe981 1-132
+lagoon-0.47.0-c6223ef7cea3.html
+  723e6178afcfe981 1-462
+lagoon-0.47.0-c6223ef7cea3.js
+  723e6178afcfe981 1-909
+service-worker.js
+  723e6178afcfe981 1,4
+index.html
+  723e6178afcfe981 7,9-10,26,132-133,263-264,330-331,333,335
+lagoon-0.47.0-c6223ef7cea3.offline.js
+  723e6178afcfe981 1-92
+version.json
+  723e6178afcfe981 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.2.8-ntes.10",
+  "base_commit_sha": "223ca0079e660d62c2c5ea389c6b067e49d41249",
+  "prompts": {
+    "723e6178afcfe981": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "rollout-2026-11-03T21-38-28-01a1a1a1-f7e5-7b22-912d-c535ae7df68b",
+        "model": "unknown"
+      },
+      "human_author": "hzjiangren",
+      "messages": [],
+      "total_additions": 206763,
+      "total_deletions": 16,
+      "accepted_lines": 206763,
+      "overriden_lines": 0,
+      "per_file_stats": {
+        "lagoon-0.47.0-c6223ef7cea3.wasm": {
+          "additions": 171126,
+          "accepted_lines": 171126
+        },
+        "lagoon-0.47.0-c6223ef7cea3.webmanifest": {
+          "additions": 1,
+          "accepted_lines": 1
+        },
+        "index.html": {
+          "additions": 12,
+          "deletions": 12,
+          "accepted_lines": 12
+        },
+        "version.json": {
+          "additions": 1,
+          "deletions": 1,
+          "accepted_lines": 1
+        },
+        "lagoon-0.47.0-c6223ef7cea3.touch.js": {
+          "additions": 132,
+          "accepted_lines": 132
+        },
+        "lagoon-0.47.0-c6223ef7cea3.png": {
+          "additions": 70,
+          "accepted_lines": 70
+        },
+        "service-worker.js": {
+          "additions": 2,
+          "deletions": 2,
+          "accepted_lines": 2
+        },
+        "lagoon-0.47.0-c6223ef7cea3.icon.png": {
+          "additions": 30,
+          "accepted_lines": 30
+        },
+        "README.md": {
+          "additions": 1,
+          "deletions": 1,
+          "accepted_lines": 1
+        },
+        "lagoon-0.47.0-c6223ef7cea3.pwa-512.png": {
+          "additions": 82,
+          "accepted_lines": 82
+        },
+        "lagoon-0.47.0-c6223ef7cea3.offline.js": {
+          "additions": 92,
+          "accepted_lines": 92
+        },
+        "lagoon-0.47.0-c6223ef7cea3.icons.svg": {
+          "additions": 80,
+          "accepted_lines": 80
+        },
+        "lagoon-0.47.0-c6223ef7cea3.html": {
+          "additions": 462,
+          "accepted_lines": 462
+        },
+        "lagoon-0.47.0-c6223ef7cea3.pck": {
+          "additions": 33176,
+          "accepted_lines": 33176
+        },
+        "lagoon-0.47.0-c6223ef7cea3.cloud-saves.js": {
+          "additions": 233,
+          "accepted_lines": 233
+        },
+        "lagoon-0.47.0-c6223ef7cea3.audio.position.worklet.js": {
+          "additions": 66,
+          "accepted_lines": 66
+        },
+        "lagoon-0.47.0-c6223ef7cea3.js": {
+          "additions": 909,
+          "accepted_lines": 909
+        },
+        "lagoon-0.47.0-c6223ef7cea3.pwa-192.png": {
+          "additions": 22,
+          "accepted_lines": 22
+        },
+        "lagoon-0.47.0-c6223ef7cea3.audio.worklet.js": {
+          "additions": 213,
+          "accepted_lines": 213
+        },
+        "lagoon-0.47.0-c6223ef7cea3.apple-touch-icon.png": {
+          "additions": 53,
+          "accepted_lines": 53
+        }
+      }
+    }
+  }
+}
